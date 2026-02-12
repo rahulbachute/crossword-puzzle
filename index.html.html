@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mechanical Engineering Crossword Challenge</title>
+    
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-B2RXTWGLKZ"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-B2RXTWGLKZ');
+    </script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 30px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 1.1em;
+        }
+        
+        .progress-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            gap: 10px;
+        }
+        
+        .progress-step {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .progress-step.active {
+            background: #667eea;
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .progress-step.completed {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .progress-step.locked {
+            background: #e0e0e0;
+            color: #999;
+            cursor: not-allowed;
+        }
+        
+        .progress-step-number {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .progress-step-title {
+            font-size: 0.9em;
+        }
+        
+        .game-area {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+        
+        .puzzle-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        
+        .crossword {
+            display: inline-grid;
+            gap: 2px;
+            background: #ddd;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        
+        .cell {
+            width: 35px;
+            height: 35px;
+            border: 1px solid #999;
+            background: white;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .cell.black {
+            background: #333;
+            cursor: default;
+        }
+        
+        .cell input {
+            width: 100%;
+            height: 100%;
+            border: none;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            text-transform: uppercase;
+            background: transparent;
+            outline: none;
+        }
+        
+        .cell.active {
+            background: #ffffcc;
+        }
+        
+        .cell.correct {
+            background: #c8e6c9;
+        }
+        
+        .cell.highlight {
+            background: #e3f2fd;
+        }
+        
+        .number {
+            position: absolute;
+            top: 1px;
+            left: 2px;
+            font-size: 10px;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .clues-panel {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            max-height: 700px;
+            overflow-y: auto;
+        }
+        
+        .clues-section {
+            margin-bottom: 25px;
+        }
+        
+        .clues-section h3 {
+            color: #667eea;
+            margin-bottom: 12px;
+            font-size: 1.2em;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 5px;
+        }
+        
+        .clue {
+            padding: 8px;
+            margin-bottom: 6px;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .clue:hover {
+            background: #e3f2fd;
+            transform: translateX(5px);
+        }
+        
+        .clue.selected {
+            background: #667eea;
+            color: white;
+        }
+        
+        .clue-number {
+            font-weight: bold;
+            color: #667eea;
+            margin-right: 8px;
+        }
+        
+        .clue.selected .clue-number {
+            color: white;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-check {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .btn-check:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+        }
+        
+        .btn-reveal {
+            background: #ff9800;
+            color: white;
+        }
+        
+        .btn-reveal:hover {
+            background: #e68900;
+            transform: translateY(-2px);
+        }
+        
+        .btn-reset {
+            background: #f44336;
+            color: white;
+        }
+        
+        .btn-reset:hover {
+            background: #da190b;
+            transform: translateY(-2px);
+        }
+        
+        .message {
+            text-align: center;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: none;
+        }
+        
+        .message.show {
+            display: block;
+        }
+        
+        .message.success {
+            background: #c8e6c9;
+            color: #2e7d32;
+        }
+        
+        .message.error {
+            background: #ffcdd2;
+            color: #c62828;
+        }
+        
+        .completion-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .completion-modal.show {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 500px;
+            animation: slideIn 0.3s;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .modal-content h2 {
+            color: #4CAF50;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        
+        .modal-content p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            color: #666;
+        }
+        
+        .btn-next {
+            background: #667eea;
+            color: white;
+            padding: 15px 40px;
+            font-size: 18px;
+        }
+        
+        .btn-next:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+        
+        .final-completion {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 50px;
+        }
+        
+        .final-completion h2 {
+            color: white;
+            font-size: 2.5em;
+        }
+        
+        @media (max-width: 1024px) {
+            .game-area {
+                grid-template-columns: 1fr;
+            }
+            
+            .clues-panel {
+                max-height: 400px;
+            }
+            
+            .progress-bar {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚙️ Mechanical Engineering Crossword Challenge</h1>
+        <p class="subtitle">Complete all 5 puzzles to master the concepts!</p>
+        <p class="subtitle" style="font-size: 0.95em; color: #764ba2; margin-top: -15px;">Created by Dr. Rahul P. Bachute | Mechanical Engineering Department</p>
+        
+        <div class="progress-bar" id="progressBar"></div>
+        
+        <div class="game-area">
+            <div class="puzzle-container">
+                <div id="crossword" class="crossword"></div>
+            </div>
+            
+            <div class="clues-panel">
+                <div class="clues-section">
+                    <h3>↓ ACROSS</h3>
+                    <div id="across-clues"></div>
+                </div>
+                <div class="clues-section">
+                    <h3>→ DOWN</h3>
+                    <div id="down-clues"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="btn-check" onclick="checkAnswers()">✓ Check Answers</button>
+            <button class="btn-reveal" onclick="revealAnswer()">💡 Reveal Current</button>
+            <button class="btn-reset" onclick="resetPuzzle()">🔄 Reset Puzzle</button>
+        </div>
+        
+        <div id="message" class="message"></div>
+    </div>
+    
+    <div id="completionModal" class="completion-modal">
+        <div class="modal-content" id="modalContent"></div>
+    </div>
+
+    <script>
+        const GRID_SIZE = 15;
+        
+        // All 5 puzzles data
+        const puzzles = [
+            {
+                title: "Thermodynamics & Heat Transfer",
+                words: [
+                    // ACROSS
+                    [0, 0, 'across', 'THERMODYNAMICS', 'Study of heat and energy transfer', 1],
+                    [2, 1, 'across', 'ENTHALPY', 'Total heat content of a system', 2],
+                    [4, 0, 'across', 'CONDUCTION', 'Heat transfer through direct contact', 3],
+                    [6, 2, 'across', 'RADIATION', 'Heat transfer through electromagnetic waves', 4],
+                    [8, 0, 'across', 'CONVECTION', 'Heat transfer by fluid motion', 5],
+                    [10, 3, 'across', 'CARNOT', 'Ideal thermodynamic cycle', 6],
+                    [1, 7, 'across', 'ENTROPY', 'Measure of disorder', 7],
+                    [3, 9, 'across', 'BOILER', 'Device for steam generation', 8],
+                    [5, 6, 'across', 'COOLING', 'Reducing temperature', 9],
+                    [7, 8, 'across', 'KELVIN', 'Absolute temperature unit', 10],
+                    [9, 5, 'across', 'STEAM', 'Water vapor', 11],
+                    [11, 1, 'across', 'REFRIGERATION', 'Cooling below ambient', 12],
+                    [13, 0, 'across', 'INSULATION', 'Material reducing heat flow', 13],
+                    [12, 7, 'across', 'THERMAL', 'Related to heat', 14],
+                    [14, 4, 'across', 'CONDENSER', 'Heat exchanger cooling vapor', 15],
+                    // DOWN
+                    [0, 0, 'down', 'TEMPERATURE', 'Measure of thermal energy', 1],
+                    [0, 3, 'down', 'RANKINE', 'Steam power cycle', 16],
+                    [0, 6, 'down', 'DIESEL', 'Compression ignition cycle', 17],
+                    [0, 9, 'down', 'ISOTHERMAL', 'Constant temperature process', 18],
+                    [0, 12, 'down', 'ISOBARIC', 'Constant pressure process', 19],
+                    [2, 2, 'down', 'ADIABATIC', 'No heat exchange process', 20],
+                    [2, 5, 'down', 'OTTO', 'Spark ignition cycle', 21],
+                    [2, 8, 'down', 'JOULE', 'Unit of energy', 22],
+                    [4, 1, 'down', 'COMPRESSOR', 'Device increasing pressure', 23],
+                    [4, 4, 'down', 'TURBINE', 'Rotary energy extractor', 24],
+                    [4, 10, 'down', 'NOZZLE', 'Accelerating fluid device', 25],
+                    [6, 7, 'down', 'COOLANT', 'Heat absorbing fluid', 26],
+                    [8, 3, 'down', 'REVERSIBLE', 'Ideal process direction', 27],
+                    [10, 6, 'down', 'LATENT', 'Hidden phase change heat', 28],
+                    [10, 11, 'down', 'HEAT', 'Energy transfer form', 29]
+                ]
+            },
+            {
+                title: "Fluid Mechanics & Hydraulics",
+                words: [
+                    // ACROSS
+                    [0, 0, 'across', 'BERNOULLI', 'Energy conservation in fluids', 1],
+                    [2, 1, 'across', 'VISCOSITY', 'Fluid resistance to flow', 2],
+                    [4, 0, 'across', 'REYNOLDS', 'Dimensionless flow parameter', 3],
+                    [6, 2, 'across', 'LAMINAR', 'Smooth layered flow', 4],
+                    [8, 0, 'across', 'TURBULENT', 'Chaotic irregular flow', 5],
+                    [10, 3, 'across', 'PASCAL', 'Unit of pressure', 6],
+                    [1, 7, 'across', 'PRESSURE', 'Force per unit area', 7],
+                    [3, 9, 'across', 'VENTURI', 'Flow measurement device', 8],
+                    [5, 6, 'across', 'MANOMETER', 'Pressure measuring device', 9],
+                    [7, 8, 'across', 'PITOT', 'Velocity measuring tube', 10],
+                    [9, 5, 'across', 'VALVE', 'Flow control device', 11],
+                    [11, 1, 'across', 'BUOYANCY', 'Upward force in fluids', 12],
+                    [13, 0, 'across', 'HYDRAULIC', 'Using liquid pressure', 13],
+                    [12, 7, 'across', 'DRAG', 'Resistance force', 14],
+                    [14, 4, 'across', 'STREAMLINE', 'Flow path line', 15],
+                    // DOWN
+                    [0, 0, 'down', 'BOUNDARY', 'Flow separation layer', 1],
+                    [0, 3, 'down', 'ORIFICE', 'Flow restriction opening', 16],
+                    [0, 6, 'down', 'DYNAMIC', 'Motion-based pressure', 17],
+                    [0, 9, 'down', 'VORTEX', 'Rotating fluid mass', 18],
+                    [0, 12, 'down', 'STOKES', 'Viscous flow law', 19],
+                    [2, 2, 'down', 'CONTINUITY', 'Mass conservation law', 20],
+                    [2, 5, 'down', 'PUMP', 'Fluid moving device', 21],
+                    [2, 8, 'down', 'IMPELLER', 'Rotating pump element', 22],
+                    [4, 1, 'down', 'EDDY', 'Small circular flow', 23],
+                    [4, 4, 'down', 'INCOMPRESSIBLE', 'Constant density fluid', 24],
+                    [4, 10, 'down', 'TORRICELLI', 'Tank discharge law', 25],
+                    [6, 7, 'down', 'ARCHIMEDES', 'Buoyancy principle', 26],
+                    [8, 3, 'down', 'CAVITATION', 'Bubble formation', 27],
+                    [10, 6, 'down', 'VELOCITY', 'Speed with direction', 28],
+                    [10, 11, 'down', 'FLOW', 'Fluid movement', 29]
+                ]
+            },
+            {
+                title: "Strength of Materials",
+                words: [
+                    // ACROSS
+                    [0, 0, 'across', 'STRESS', 'Internal force per area', 1],
+                    [2, 1, 'across', 'STRAIN', 'Deformation measure', 2],
+                    [4, 0, 'across', 'ELASTICITY', 'Return to original shape', 3],
+                    [6, 2, 'across', 'PLASTICITY', 'Permanent deformation', 4],
+                    [8, 0, 'across', 'TENSILE', 'Pulling force type', 5],
+                    [10, 3, 'across', 'SHEAR', 'Parallel sliding force', 6],
+                    [1, 7, 'across', 'TORSION', 'Twisting force', 7],
+                    [3, 9, 'across', 'BENDING', 'Curvature force', 8],
+                    [5, 6, 'across', 'MODULUS', 'Material property ratio', 9],
+                    [7, 8, 'across', 'YIELD', 'Permanent deform point', 10],
+                    [9, 5, 'across', 'FATIGUE', 'Cyclic load failure', 11],
+                    [11, 1, 'across', 'COMPRESSION', 'Pushing force type', 12],
+                    [13, 0, 'across', 'BRITTLE', 'Fracture without warning', 13],
+                    [12, 7, 'across', 'DUCTILE', 'Stretchy before break', 14],
+                    [14, 4, 'across', 'BUCKLING', 'Column instability', 15],
+                    // DOWN
+                    [0, 0, 'down', 'STRENGTH', 'Load bearing capacity', 1],
+                    [0, 3, 'down', 'RESILIENCE', 'Energy absorption ability', 16],
+                    [0, 6, 'down', 'ELONGATION', 'Length increase', 17],
+                    [0, 9, 'down', 'BEAM', 'Horizontal load member', 18],
+                    [0, 12, 'down', 'SHAFT', 'Rotating power element', 19],
+                    [2, 2, 'down', 'TOUGHNESS', 'Total energy to fracture', 20],
+                    [2, 5, 'down', 'HOOKE', 'Elastic stress-strain law', 21],
+                    [2, 8, 'down', 'DEFORMATION', 'Shape or size change', 22],
+                    [4, 1, 'down', 'LOAD', 'Applied external force', 23],
+                    [4, 4, 'down', 'FRACTURE', 'Material separation', 24],
+                    [4, 10, 'down', 'DEFLECTION', 'Bending displacement', 25],
+                    [6, 7, 'down', 'POISSON', 'Lateral strain ratio', 26],
+                    [8, 3, 'down', 'CREEP', 'Time-dependent deform', 27],
+                    [10, 6, 'down', 'HARDNESS', 'Indentation resistance', 28],
+                    [10, 11, 'down', 'NOTCH', 'Stress concentration', 29]
+                ]
+            },
+            {
+                title: "Manufacturing & Machining",
+                words: [
+                    // ACROSS
+                    [0, 0, 'across', 'CASTING', 'Molten metal forming', 1],
+                    [2, 1, 'across', 'FORGING', 'Compressive shaping', 2],
+                    [4, 0, 'across', 'WELDING', 'Metal joining process', 3],
+                    [6, 2, 'across', 'TURNING', 'Lathe machining', 4],
+                    [8, 0, 'across', 'MILLING', 'Rotary cutting', 5],
+                    [10, 3, 'across', 'DRILLING', 'Hole making process', 6],
+                    [1, 7, 'across', 'GRINDING', 'Abrasive finishing', 7],
+                    [3, 9, 'across', 'TOOL', 'Cutting instrument', 8],
+                    [5, 6, 'across', 'LATHE', 'Rotating workpiece machine', 9],
+                    [7, 8, 'across', 'BORING', 'Enlarging holes', 10],
+                    [9, 5, 'across', 'PUNCH', 'Sheet metal cutting', 11],
+                    [11, 1, 'across', 'EXTRUSION', 'Forcing through die', 12],
+                    [13, 0, 'across', 'ANNEALING', 'Heat softening treatment', 13],
+                    [12, 7, 'across', 'TEMPERING', 'Hardness adjustment', 14],
+                    [14, 4, 'across', 'TOLERANCE', 'Acceptable variation', 15],
+                    // DOWN
+                    [0, 0, 'down', 'CARBIDE', 'Hard cutting material', 1],
+                    [0, 3, 'down', 'REAMING', 'Hole finishing', 16],
+                    [0, 6, 'down', 'DRAWING', 'Wire/tube forming', 17],
+                    [0, 9, 'down', 'TAPERING', 'Gradual size reduction', 18],
+                    [0, 12, 'down', 'SINTERING', 'Powder consolidation', 19],
+                    [2, 2, 'down', 'ROLLING', 'Sheet/bar forming', 20],
+                    [2, 5, 'down', 'INDEXING', 'Precise angular division', 21],
+                    [2, 8, 'down', 'GAUGE', 'Measurement standard', 22],
+                    [4, 1, 'down', 'ELECTRODE', 'Welding conductor', 23],
+                    [4, 4, 'down', 'INJECTION', 'Plastic molding', 24],
+                    [4, 10, 'down', 'PLANING', 'Flat surface machining', 25],
+                    [6, 7, 'down', 'ROUGHNESS', 'Surface texture measure', 26],
+                    [8, 3, 'down', 'MACHINING', 'Material removal', 27],
+                    [10, 6, 'down', 'HARDENING', 'Increase surface strength', 28],
+                    [10, 11, 'down', 'DIE', 'Shaping tool', 29]
+                ]
+            },
+            {
+                title: "Machine Design & Kinematics",
+                words: [
+                    // ACROSS
+                    [0, 0, 'across', 'KINEMATICS', 'Study of motion', 1],
+                    [2, 1, 'across', 'BEARING', 'Support for rotation', 2],
+                    [4, 0, 'across', 'LINKAGE', 'Connected moving parts', 3],
+                    [6, 2, 'across', 'TORQUE', 'Rotational force', 4],
+                    [8, 0, 'across', 'CLUTCH', 'Engage/disengage device', 5],
+                    [10, 3, 'across', 'BRAKE', 'Motion stopping device', 6],
+                    [1, 7, 'across', 'GEAR', 'Toothed power transmit', 7],
+                    [3, 9, 'across', 'SPRING', 'Elastic energy storage', 8],
+                    [5, 6, 'across', 'SHAFT', 'Rotating power carrier', 9],
+                    [7, 8, 'across', 'COUPLING', 'Shaft connection', 10],
+                    [9, 5, 'across', 'CRANK', 'Rotating arm', 11],
+                    [11, 1, 'across', 'FLYWHEEL', 'Rotational inertia store', 12],
+                    [13, 0, 'across', 'MECHANISM', 'Moving parts assembly', 13],
+                    [12, 7, 'across', 'FRICTION', 'Motion resistance', 14],
+                    [14, 4, 'across', 'VELOCITY', 'Speed with direction', 15],
+                    // DOWN
+                    [0, 0, 'down', 'KEY', 'Shaft-hub connector', 1],
+                    [0, 3, 'down', 'ECCENTRIC', 'Off-center rotation', 16],
+                    [0, 6, 'down', 'INERTIA', 'Motion resistance', 17],
+                    [0, 9, 'down', 'SLIDER', 'Linear motion element', 18],
+                    [0, 12, 'down', 'SPUR', 'Straight tooth gear', 19],
+                    [2, 2, 'down', 'ACCELERATION', 'Velocity change rate', 20],
+                    [2, 5, 'down', 'HELICAL', 'Angled tooth gear', 21],
+                    [2, 8, 'down', 'GOVERNOR', 'Speed control device', 22],
+                    [4, 1, 'down', 'INTERFERENCE', 'Tooth contact issue', 23],
+                    [4, 4, 'down', 'TOGGLE', 'Quick action mechanism', 24],
+                    [4, 10, 'down', 'RATCHET', 'One-way motion device', 25],
+                    [6, 7, 'down', 'ROLLER', 'Cylindrical element', 26],
+                    [8, 3, 'down', 'CAMSHAFT', 'Profile motion converter', 27],
+                    [10, 6, 'down', 'WORM', 'Screw-type gear', 28],
+                    [10, 11, 'down', 'BELT', 'Flexible power transmit', 29]
+                ]
+            }
+        ];
+        
+        let currentPuzzleIndex = 0;
+        let grid = [];
+        let currentWord = null;
+        let currentDirection = null;
+        let completedPuzzles = new Set();
+        
+        // Load progress from localStorage
+        function loadProgress() {
+            const saved = localStorage.getItem('mechCrosswordProgress');
+            if (saved) {
+                const data = JSON.parse(saved);
+                currentPuzzleIndex = data.currentPuzzle || 0;
+                completedPuzzles = new Set(data.completed || []);
+            }
+        }
+        
+        // Save progress to localStorage
+        function saveProgress() {
+            localStorage.setItem('mechCrosswordProgress', JSON.stringify({
+                currentPuzzle: currentPuzzleIndex,
+                completed: Array.from(completedPuzzles)
+            }));
+        }
+        
+        // Render progress bar
+        function renderProgressBar() {
+            const bar = document.getElementById('progressBar');
+            bar.innerHTML = puzzles.map((puzzle, idx) => {
+                let className = 'progress-step';
+                if (idx === currentPuzzleIndex) className += ' active';
+                else if (completedPuzzles.has(idx)) className += ' completed';
+                else if (idx > currentPuzzleIndex) className += ' locked';
+                
+                return `
+                    <div class="${className}" onclick="selectPuzzle(${idx})">
+                        <div class="progress-step-number">${idx + 1}</div>
+                        <div class="progress-step-title">${puzzle.title}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        // Select puzzle
+        function selectPuzzle(index) {
+            if (index > currentPuzzleIndex && !completedPuzzles.has(index - 1)) {
+                showMessage('error', 'Complete previous puzzles first!');
+                return;
+            }
+            currentPuzzleIndex = index;
+            saveProgress();
+            initPuzzle();
+        }
+        
+        // Initialize grid
+        function initGrid() {
+            grid = Array(GRID_SIZE).fill(null).map(() => 
+                Array(GRID_SIZE).fill(null).map(() => ({ letter: '', black: true, number: null }))
+            );
+            
+            const words = puzzles[currentPuzzleIndex].words;
+            words.forEach(([row, col, dir, word, clue, num]) => {
+                for (let i = 0; i < word.length; i++) {
+                    const r = dir === 'across' ? row : row + i;
+                    const c = dir === 'across' ? col + i : col;
+                    
+                    if (r < GRID_SIZE && c < GRID_SIZE) {
+                        grid[r][c].letter = word[i];
+                        grid[r][c].black = false;
+                        
+                        if (i === 0 && !grid[r][c].number) {
+                            grid[r][c].number = num;
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Render crossword
+        function renderCrossword() {
+            const crossword = document.getElementById('crossword');
+            crossword.style.gridTemplateColumns = `repeat(${GRID_SIZE}, 35px)`;
+            crossword.innerHTML = '';
+            
+            grid.forEach((row, r) => {
+                row.forEach((cell, c) => {
+                    const cellDiv = document.createElement('div');
+                    cellDiv.className = 'cell';
+                    cellDiv.dataset.row = r;
+                    cellDiv.dataset.col = c;
+                    
+                    if (cell.black) {
+                        cellDiv.classList.add('black');
+                    } else {
+                        const input = document.createElement('input');
+                        input.maxLength = 1;
+                        input.dataset.answer = cell.letter;
+                        
+                        input.addEventListener('input', (e) => {
+                            e.target.value = e.target.value.toUpperCase();
+                            moveToNext(r, c);
+                            trackPuzzleStart();
+                        });
+                        
+                        input.addEventListener('keydown', (e) => {
+                            if (e.key === 'Backspace' && !e.target.value) {
+                                moveToPrevious(r, c);
+                            }
+                        });
+                        
+                        input.addEventListener('click', () => {
+                            selectCell(r, c);
+                        });
+                        
+                        cellDiv.appendChild(input);
+                        
+                        if (cell.number) {
+                            const numSpan = document.createElement('span');
+                            numSpan.className = 'number';
+                            numSpan.textContent = cell.number;
+                            cellDiv.appendChild(numSpan);
+                        }
+                    }
+                    
+                    crossword.appendChild(cellDiv);
+                });
+            });
+        }
+        
+        // Render clues
+        function renderClues() {
+            const acrossDiv = document.getElementById('across-clues');
+            const downDiv = document.getElementById('down-clues');
+            
+            const words = puzzles[currentPuzzleIndex].words;
+            const acrossWords = words.filter(w => w[2] === 'across');
+            const downWords = words.filter(w => w[2] === 'down');
+            
+            acrossDiv.innerHTML = acrossWords.map(w => 
+                `<div class="clue" data-word="${w[5]}-across" onclick="selectWord(${w[0]}, ${w[1]}, 'across')">
+                    <span class="clue-number">${w[5]}.</span>${w[4]}
+                </div>`
+            ).join('');
+            
+            downDiv.innerHTML = downWords.map(w => 
+                `<div class="clue" data-word="${w[5]}-down" onclick="selectWord(${w[0]}, ${w[1]}, 'down')">
+                    <span class="clue-number">${w[5]}.</span>${w[4]}
+                </div>`
+            ).join('');
+        }
+        
+        // Select word
+        function selectWord(row, col, direction) {
+            const words = puzzles[currentPuzzleIndex].words;
+            currentWord = words.find(w => w[0] === row && w[1] === col && w[2] === direction);
+            currentDirection = direction;
+            
+            document.querySelectorAll('.clue').forEach(c => c.classList.remove('selected'));
+            document.querySelector(`[data-word="${currentWord[5]}-${direction}"]`).classList.add('selected');
+            
+            highlightWord();
+            
+            const firstCell = document.querySelector(`[data-row="${row}"][data-col="${col}"] input`);
+            if (firstCell) firstCell.focus();
+        }
+        
+        // Select cell
+        function selectCell(row, col) {
+            const words = puzzles[currentPuzzleIndex].words;
+            const cellWords = words.filter(w => {
+                const [r, c, dir, word] = w;
+                if (dir === 'across') {
+                    return r === row && col >= c && col < c + word.length;
+                } else {
+                    return c === col && row >= r && row < r + word.length;
+                }
+            });
+            
+            if (cellWords.length > 0) {
+                let wordToSelect = cellWords[0];
+                if (currentWord && cellWords.includes(currentWord) && cellWords.length > 1) {
+                    const idx = cellWords.indexOf(currentWord);
+                    wordToSelect = cellWords[(idx + 1) % cellWords.length];
+                }
+                selectWord(wordToSelect[0], wordToSelect[1], wordToSelect[2]);
+            }
+        }
+        
+        // Highlight word
+        function highlightWord() {
+            document.querySelectorAll('.cell').forEach(c => c.classList.remove('highlight', 'active'));
+            
+            if (currentWord) {
+                const [row, col, dir, word] = currentWord;
+                for (let i = 0; i < word.length; i++) {
+                    const r = dir === 'across' ? row : row + i;
+                    const c = dir === 'across' ? col + i : col;
+                    const cell = document.querySelector(`[data-row="${r}"][data-col="${c}"]`);
+                    if (cell) cell.classList.add('highlight');
+                }
+            }
+        }
+        
+        // Move to next cell
+        function moveToNext(row, col) {
+            if (!currentWord) return;
+            
+            const [startRow, startCol, dir, word] = currentWord;
+            const idx = dir === 'across' ? col - startCol : row - startRow;
+            
+            if (idx < word.length - 1) {
+                const nextR = dir === 'across' ? row : row + 1;
+                const nextC = dir === 'across' ? col + 1 : col;
+                const nextInput = document.querySelector(`[data-row="${nextR}"][data-col="${nextC}"] input`);
+                if (nextInput) nextInput.focus();
+            }
+        }
+        
+        // Move to previous cell
+        function moveToPrevious(row, col) {
+            if (!currentWord) return;
+            
+            const [startRow, startCol, dir, word] = currentWord;
+            const idx = dir === 'across' ? col - startCol : row - startRow;
+            
+            if (idx > 0) {
+                const prevR = dir === 'across' ? row : row - 1;
+                const prevC = dir === 'across' ? col - 1 : col;
+                const prevInput = document.querySelector(`[data-row="${prevR}"][data-col="${prevC}"] input`);
+                if (prevInput) {
+                    prevInput.focus();
+                    prevInput.value = '';
+                }
+            }
+        }
+        
+        // Check answers
+        function checkAnswers() {
+            let correct = 0;
+            let total = 0;
+            
+            document.querySelectorAll('.cell input').forEach(input => {
+                total++;
+                if (input.value.toUpperCase() === input.dataset.answer) {
+                    input.parentElement.classList.add('correct');
+                    correct++;
+                } else {
+                    input.parentElement.classList.remove('correct');
+                }
+            });
+            
+            const isComplete = correct === total;
+            const accuracy = Math.round((correct / total) * 100);
+            
+            // Track event in Google Analytics
+            if (typeof gtag !== 'undefined') {
+                gtag('event', 'check_answers', {
+                    'event_category': 'Puzzle Interaction',
+                    'event_label': `Puzzle ${currentPuzzleIndex + 1}`,
+                    'value': accuracy,
+                    'correct_answers': correct,
+                    'total_answers': total,
+                    'is_complete': isComplete
+                });
+            }
+            
+            if (isComplete) {
+                completePuzzle();
+            } else {
+                showMessage('error', `You got ${correct} out of ${total} correct. Keep trying!`);
+            }
+        }
+        
+        // Complete puzzle
+        function completePuzzle() {
+            completedPuzzles.add(currentPuzzleIndex);
+            saveProgress();
+            
+            // Track completion
+            if (typeof gtag !== 'undefined') {
+                gtag('event', 'puzzle_completed', {
+                    'event_category': 'Puzzle Progress',
+                    'event_label': puzzles[currentPuzzleIndex].title,
+                    'puzzle_number': currentPuzzleIndex + 1
+                });
+            }
+            
+            const modal = document.getElementById('completionModal');
+            const content = document.getElementById('modalContent');
+            
+            if (currentPuzzleIndex === puzzles.length - 1) {
+                // All puzzles completed
+                content.innerHTML = `
+                    <div class="final-completion">
+                        <h2>🎉 CONGRATULATIONS! 🎉</h2>
+                        <p>You've completed all 5 Mechanical Engineering crossword puzzles!</p>
+                        <p style="font-size: 1.5em; margin: 20px 0;">⭐⭐⭐⭐⭐</p>
+                        <p>You're a true Mechanical Engineering expert!</p>
+                        <button class="btn-next" onclick="resetAllPuzzles()">🔄 Start Over</button>
+                    </div>
+                `;
+                
+                if (typeof gtag !== 'undefined') {
+                    gtag('event', 'all_puzzles_completed', {
+                        'event_category': 'Puzzle Progress',
+                        'event_label': 'All 5 Puzzles'
+                    });
+                }
+            } else {
+                // Move to next puzzle
+                content.innerHTML = `
+                    <h2>🎉 Puzzle Completed!</h2>
+                    <p>Great job on "${puzzles[currentPuzzleIndex].title}"!</p>
+                    <p>Progress: ${currentPuzzleIndex + 1} / ${puzzles.length}</p>
+                    <button class="btn-next" onclick="nextPuzzle()">Next Puzzle →</button>
+                `;
+            }
+            
+            modal.classList.add('show');
+        }
+        
+        // Next puzzle
+        function nextPuzzle() {
+            document.getElementById('completionModal').classList.remove('show');
+            currentPuzzleIndex++;
+            saveProgress();
+            initPuzzle();
+        }
+        
+        // Reset all puzzles
+        function resetAllPuzzles() {
+            if (confirm('Are you sure you want to reset all progress?')) {
+                currentPuzzleIndex = 0;
+                completedPuzzles.clear();
+                localStorage.removeItem('mechCrosswordProgress');
+                document.getElementById('completionModal').classList.remove('show');
+                initPuzzle();
+                
+                if (typeof gtag !== 'undefined') {
+                    gtag('event', 'reset_all_puzzles', {
+                        'event_category': 'Puzzle Interaction'
+                    });
+                }
+            }
+        }
+        
+        // Reveal current word
+        function revealAnswer() {
+            if (!currentWord) {
+                showMessage('error', 'Please select a word first!');
+                return;
+            }
+            
+            const [row, col, dir, word] = currentWord;
+            
+            // Track event in Google Analytics
+            if (typeof gtag !== 'undefined') {
+                gtag('event', 'reveal_answer', {
+                    'event_category': 'Puzzle Interaction',
+                    'event_label': word,
+                    'puzzle_number': currentPuzzleIndex + 1,
+                    'direction': dir,
+                    'word_length': word.length
+                });
+            }
+            
+            for (let i = 0; i < word.length; i++) {
+                const r = dir === 'across' ? row : row + i;
+                const c = dir === 'across' ? col + i : col;
+                const input = document.querySelector(`[data-row="${r}"][data-col="${c}"] input`);
+                if (input) {
+                    input.value = word[i];
+                    input.parentElement.classList.add('correct');
+                }
+            }
+            
+            showMessage('success', `Revealed: ${word}`);
+        }
+        
+        // Reset puzzle
+        function resetPuzzle() {
+            // Track event in Google Analytics
+            if (typeof gtag !== 'undefined') {
+                gtag('event', 'reset_puzzle', {
+                    'event_category': 'Puzzle Interaction',
+                    'event_label': `Puzzle ${currentPuzzleIndex + 1}`
+                });
+            }
+            
+            document.querySelectorAll('.cell input').forEach(input => {
+                input.value = '';
+                input.parentElement.classList.remove('correct', 'highlight', 'active');
+            });
+            currentWord = null;
+            document.querySelectorAll('.clue').forEach(c => c.classList.remove('selected'));
+            showMessage('success', 'Puzzle reset!');
+        }
+        
+        // Show message
+        function showMessage(type, text) {
+            const msg = document.getElementById('message');
+            msg.className = `message ${type} show`;
+            msg.textContent = text;
+            setTimeout(() => msg.classList.remove('show'), 3000);
+        }
+        
+        // Track puzzle start (when user first interacts)
+        let puzzleStarted = false;
+        function trackPuzzleStart() {
+            if (!puzzleStarted && typeof gtag !== 'undefined') {
+                puzzleStarted = true;
+                gtag('event', 'puzzle_started', {
+                    'event_category': 'Puzzle Engagement',
+                    'event_label': `Puzzle ${currentPuzzleIndex + 1}`,
+                    'puzzle_title': puzzles[currentPuzzleIndex].title
+                });
+            }
+        }
+        
+        // Initialize puzzle
+        function initPuzzle() {
+            puzzleStarted = false;
+            initGrid();
+            renderCrossword();
+            renderClues();
+            renderProgressBar();
+            currentWord = null;
+        }
+        
+        // Initialize on load
+        loadProgress();
+        initPuzzle();
+        
+        // Track page load
+        if (typeof gtag !== 'undefined') {
+            gtag('event', 'page_view', {
+                'event_category': 'Puzzle Access',
+                'event_label': 'Multi-Puzzle Loaded'
+            });
+        }
+    </script>
+</body>
+</html>
